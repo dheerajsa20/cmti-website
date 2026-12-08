@@ -1,0 +1,13 @@
+# For Apache/LiteSpeed hosting (e.g. cmti.co.in): serve clean addresses
+# such as /corporate from corporate.html, the way GitHub Pages does.
+Options -MultiViews
+RewriteEngine On
+
+# /about.html -> /about, so every page has one address
+RewriteCond %{THE_REQUEST} \s/+(.+?)\.html[\s?] [NC]
+RewriteRule ^ /%1 [R=301,L,NE]
+
+# /about -> about.html
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{REQUEST_FILENAME}.html -f
+RewriteRule ^(.+?)/?$ $1.html [L]
